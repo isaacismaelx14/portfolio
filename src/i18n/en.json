@@ -214,7 +214,19 @@
             "planned": "planned"
         },
         "moreEyebrow": "Also built",
-        "moreTitle": "More projects"
+        "moreTitle": "More projects",
+        "appsEyebrow": "Products",
+        "appsTitle": "Apps I build and ship",
+        "appsDesc": "Mac apps, CLIs and web products I design and maintain myself. Each one has its own page with the story behind it.",
+        "appsAll": "See all apps",
+        "apps": {
+            "openSource": "Open source",
+            "status": {
+                "available": "Available",
+                "inDevelopment": "In development",
+                "planning": "Planning"
+            }
+        }
     },
     "contact": {
         "title": "Let's Work Together",

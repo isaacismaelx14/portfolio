@@ -2,11 +2,13 @@
 import Layout from "../../layouts/Layout.astro";
 import ProjectCaseStudy from "../projects/ProjectCaseStudy.astro";
 import MoreProjectsList from "../projects/MoreProjectsList.astro";
+import AppsShowcase from "../projects/AppsShowcase.astro";
 import SectionHeading from "../sections/SectionHeading.astro";
 import Section from "../Section.astro";
 import PageHeader from "../PageHeader.astro";
 import { getFeaturedProjects, getMoreProjects } from "../../data/projects";
 import { getPageDescription } from "../../data/about";
+import { getApps } from "../../data/apps";
 import { useTranslations } from "../../i18n/utils";
 import type { Lang } from "../../types";
 import SpinnerIcon from "../icons/SpinnerIcon.astro";
@@ -19,6 +21,8 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const featured = getFeaturedProjects(lang);
 const more = getMoreProjects(lang);
+const apps = await getApps(lang);
+const appsSite = apps[0] ? new URL(apps[0].url).origin : undefined;
 const pageDescription = getPageDescription("projects", lang);
 ---
 
@@ -53,6 +57,29 @@ const pageDescription = getPageDescription("projects", lang);
             }
         </div>
     </Section>
+
+    {
+        apps.length > 0 && (
+            <Section labelledBy="apps-title">
+                <SectionHeading
+                    id="apps-title"
+                    eyebrow={t("projects.appsEyebrow")}
+                    title={t("projects.appsTitle")}
+                    description={t("projects.appsDesc")}
+                />
+                <AppsShowcase apps={apps} lang={lang} />
+                <a
+                    href={appsSite}
+                    target="_blank"
+                    rel="noopener"
+                    class="mt-8 inline-flex items-center gap-1 text-sm font-medium text-gray-900 underline underline-offset-4 hover:text-blue-600 dark:text-white dark:hover:text-blue-400"
+                >
+                    {t("projects.appsAll")} &rarr;
+                    <span class="sr-only">{t("projects.newTab")}</span>
+                </a>
+            </Section>
+        )
+    }
 
     <Section labelledBy="more-projects-title">
         <SectionHeading
