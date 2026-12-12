@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 
 
+## [2.8.0](https://github.com/isaacismaelx14/portfolio/releases/tag/v2.8.0) (2026-12-12)
+
+### Features
+
+* show apps from the apps.isaacmartinez.dev feed (#12)
+* turn projects into a curated case-study showcase
+* rework portfolio around job-search narrative
+
 ## [2.7.0](https://github.com/isaacismaelx14/portfolio/releases/tag/v2.7.0) (2026-02-08)
 
 ### Features
