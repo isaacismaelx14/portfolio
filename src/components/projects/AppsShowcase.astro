@@ -1,0 +1,64 @@
+---
+import type { LocalizedApp } from "../../data/apps";
+import type { Lang } from "../../types";
+import { useTranslations } from "../../i18n/utils";
+
+interface Props {
+    apps: LocalizedApp[];
+    lang: Lang;
+}
+
+const { apps, lang } = Astro.props;
+const t = useTranslations(lang);
+
+const statusLabel: Record<LocalizedApp["status"], string> = {
+    Available: t("projects.apps.status.available"),
+    "In development": t("projects.apps.status.inDevelopment"),
+    Planning: t("projects.apps.status.planning"),
+};
+---
+
+<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {
+        apps.map((app) => (
+            <li>
+                <a
+                    href={app.url}
+                    target="_blank"
+                    rel="noopener"
+                    class="group flex h-full flex-col gap-4 rounded-xl border border-gray-200 p-5 transition-colors hover:border-gray-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:border-gray-700 dark:hover:border-gray-500"
+                >
+                    <div class="flex items-center gap-3">
+                        <span
+                            class="grid size-11 shrink-0 place-items-center overflow-hidden rounded-xl"
+                            style={`background:${app.ground}`}
+                        >
+                            {app.icon ? (
+                                <img src={app.icon} alt="" width="44" height="44" loading="lazy" class="size-full object-cover" />
+                            ) : (
+                                <span class="text-lg font-bold" style={`color:${app.accent}`} aria-hidden="true">
+                                    {app.name.charAt(0).toUpperCase()}
+                                </span>
+                            )}
+                        </span>
+                        <div class="min-w-0">
+                            <h3 class="font-semibold text-gray-900 dark:text-white">{app.name}</h3>
+                            <p class="text-sm leading-snug text-gray-500 dark:text-gray-400">{app.tagline}</p>
+                        </div>
+                    </div>
+                    <p class="flex-grow text-sm leading-relaxed text-gray-600 dark:text-gray-400">{app.summary}</p>
+                    <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-gray-500 dark:text-gray-400">
+                        <span>
+                            {statusLabel[app.status]}
+                            {app.openSource && ` · ${t("projects.apps.openSource")}`}
+                        </span>
+                        <span class="text-gray-900 transition-transform group-hover:translate-x-0.5 dark:text-white" aria-hidden="true">
+                            &rarr;
+                        </span>
+                    </div>
+                    <span class="sr-only">{t("projects.newTab")}</span>
+                </a>
+            </li>
+        ))
+    }
+</ul>
